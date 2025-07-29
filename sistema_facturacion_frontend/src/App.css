@@ -1,0 +1,196 @@
+/* Estilos generales de la aplicación */
+.App {
+  text-align: center;
+  font-family: 'Inter', sans-serif; /* Usando la fuente Inter */
+}
+
+.App-logo {
+  height: 40vmin;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .App-logo {
+    animation: App-logo-spin infinite 20s linear;
+  }
+}
+
+.App-header {
+  background-color: #282c34; /* Fondo oscuro */
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: calc(10px + 2vmin);
+  color: white;
+  padding: 20px; /* Añadir padding para evitar que el contenido toque los bordes */
+  box-sizing: border-box; /* Incluir padding en el tamaño total */
+}
+
+.App-link {
+  color: #61dafb;
+}
+
+@keyframes App-logo-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Estilos para la lista de productos */
+ul {
+  list-style: none;
+  padding: 0;
+  width: 100%; /* Asegurar que la lista ocupe el ancho disponible */
+  max-width: 700px; /* Limitar el ancho máximo para mejor lectura */
+  margin-top: 20px;
+}
+
+.product-item {
+  display: flex;
+  flex-direction: column; /* Apila contenido y botones en móviles */
+  align-items: flex-start; /* Alinea el texto a la izquierda */
+  padding: 15px 20px;
+  margin: 10px auto; /* Centra los ítems de la lista */
+  background-color: #3a3f47; /* Fondo de los ítems */
+  border-radius: 8px; /* Bordes redondeados */
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  width: 90%; /* Ocupa la mayoría del ancho */
+  max-width: 600px; /* Limita el ancho máximo del ítem */
+  color: white;
+}
+
+.product-item strong {
+  color: #61dafb; /* Color para el nombre del producto */
+  margin-bottom: 5px; /* Espacio entre nombre y detalles */
+}
+
+.product-actions {
+  margin-top: 10px; /* Espacio entre el texto y los botones */
+  display: flex;
+  gap: 10px; /* Espacio entre botones */
+  width: 100%; /* Ocupa todo el ancho para centrar botones si es necesario */
+  justify-content: flex-end; /* Alinea los botones a la derecha */
+}
+
+/* Estilos para el formulario */
+.producto-form-container {
+  background-color: #3a3f47;
+  padding: 30px;
+  border-radius: 10px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+  width: 90%;
+  max-width: 600px;
+  margin-top: 20px;
+}
+
+.producto-form-container h2 {
+  color: #61dafb;
+  margin-bottom: 25px;
+}
+
+.form-group {
+  margin-bottom: 15px;
+  text-align: left;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 5px;
+  color: #f0f0f0;
+  font-weight: bold;
+}
+
+.form-group input[type="text"],
+.form-group input[type="number"],
+.form-group textarea,
+.form-group select {
+  width: calc(100% - 20px); /* Ajuste para padding */
+  padding: 10px;
+  border-radius: 5px;
+  border: 1px solid #555;
+  background-color: #444;
+  color: white;
+  font-size: 1rem;
+  box-sizing: border-box; /* Incluir padding en el width */
+}
+
+.form-group textarea {
+  resize: vertical; /* Permite redimensionar verticalmente */
+  min-height: 80px;
+}
+
+/* Estilos para los botones */
+button {
+  background-color: #61dafb;
+  color: #282c34;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: bold;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+  margin-top: 15px;
+}
+
+button:hover {
+  background-color: #4fa3d1;
+  transform: translateY(-2px);
+}
+
+button:active {
+  transform: translateY(0);
+}
+
+/* Estilos específicos para botones de acción en la lista de productos */
+.product-actions button {
+  margin-left: 10px;
+  padding: 5px 10px;
+  font-size: 0.85rem;
+  margin-top: 0; /* Anula el margin-top general del botón */
+}
+
+.edit-button {
+  background-color: #007bff; /* Azul para editar */
+  color: white;
+}
+
+.edit-button:hover {
+  background-color: #0056b3;
+}
+
+.delete-button {
+  background-color: #dc3545; /* Rojo para eliminar */
+  color: white;
+}
+
+.delete-button:hover {
+  background-color: #c82333;
+}
+
+.add-button {
+  background-color: #28a745; /* Verde para agregar */
+  color: white;
+  margin-bottom: 20px;
+}
+
+.add-button:hover {
+  background-color: #218838;
+}
+
+/* Media queries para pantallas más grandes, si es necesario */
+@media (min-width: 768px) {
+  .product-item {
+    flex-direction: row; /* En fila en pantallas grandes */
+    justify-content: space-between; /* Espacia contenido y botones */
+    align-items: center;
+  }
+  .product-actions {
+    margin-top: 0;
+  }
+}
