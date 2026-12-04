@@ -10,17 +10,27 @@ For the full list of settings and their values, see
 https://docs.djangoproject.com/en/5.2/ref/settings/
 """
 
+import os
 from pathlib import Path
+
+from django.core.exceptions import ImproperlyConfigured
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
+
+
+def required_env(name):
+    value = os.environ.get(name)
+    if not value:
+        raise ImproperlyConfigured(f"The {name} environment variable must be set.")
+    return value
 
 
 # Quick-start development settings - unsuitable for production
 # See https://docs.djangoproject.com/en/5.2/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-h4+_ci+4q3&=b095vd=-i3j9#r)k_v-immpy(-2c0lp-rdg&ea'
+SECRET_KEY = required_env('DJANGO_SECRET_KEY')
 
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
@@ -93,8 +103,8 @@ DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.postgresql',
         'NAME': 'sistema_facturacion_stock_db', # ¡El nombre de tu base de datos!
-        'USER': 'postgres',                     # Tu usuario de PostgreSQL (por defecto suele ser 'postgres')
-        'PASSWORD': 'mysecretpassword', # ¡Tu contraseña de PostgreSQL!
+        'USER': os.environ.get('POSTGRES_USER', 'postgres'), # Tu usuario de PostgreSQL (por defecto suele ser 'postgres')
+        'PASSWORD': required_env('POSTGRES_PASSWORD'),
         'HOST': 'localhost',                    # Si PostgreSQL corre en tu máquina, es 'localhost'
         'PORT': '5432',                         # Puerto por defecto de PostgreSQL
     }
