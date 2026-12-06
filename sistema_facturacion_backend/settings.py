@@ -141,6 +141,21 @@ STATIC_URL = 'static/'
 # https://docs.djangoproject.com/en/5.2/ref/settings/#default-auto-field
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
+
+# Every API route requires a logged-in Django user. Reads are open to any
+# authenticated user; POST/PUT/PATCH/DELETE require the model's add/change/delete
+# permission (assign them per role with Django groups). Only session
+# authentication is enabled because it enforces CSRF; Basic auth credentials
+# cached by a browser would be sent with cross-site form posts.
+REST_FRAMEWORK = {
+    'DEFAULT_AUTHENTICATION_CLASSES': [
+        'rest_framework.authentication.SessionAuthentication',
+    ],
+    'DEFAULT_PERMISSION_CLASSES': [
+        'rest_framework.permissions.IsAuthenticated',
+        'rest_framework.permissions.DjangoModelPermissions',
+    ],
+}
 # sistema_facturacion_backend/settings.py
 
 CORS_ALLOWED_ORIGINS = [
