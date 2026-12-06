@@ -141,6 +141,21 @@ STATIC_URL = 'static/'
 # https://docs.djangoproject.com/en/5.2/ref/settings/#default-auto-field
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
+
+# El personal inicia sesión en POST /api/auth/login/ y envía "Authorization: Bearer <token>".
+REST_FRAMEWORK = {
+    'DEFAULT_AUTHENTICATION_CLASSES': [
+        'usuarios_sistema.autenticacion.TokenUsuarioSistemaAuthentication',
+    ],
+    'DEFAULT_PERMISSION_CLASSES': [
+        'rest_framework.permissions.IsAuthenticated',
+    ],
+    'DEFAULT_THROTTLE_RATES': {
+        'login': '10/minute',
+    },
+}
+
+USUARIOS_SISTEMA_TOKEN_MAX_AGE = 60 * 60 * 12  # segundos
 # sistema_facturacion_backend/settings.py
 
 CORS_ALLOWED_ORIGINS = [
