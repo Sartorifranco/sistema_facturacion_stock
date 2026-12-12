@@ -4,7 +4,7 @@ from categorias.models import Categoria # Importa el modelo de la app 'categoria
 
 class Producto(models.Model):
     nombre = models.CharField(max_length=255, null=False, blank=False)
-    descripcion = models.TextField(blank=True, null=True)
+    descripcion = models.TextField(max_length=2000, blank=True, null=True)
     precio = models.DecimalField(max_digits=10, decimal_places=2, null=False, blank=False)
     stock = models.IntegerField(null=False, blank=False)
     # Clave foránea a Categoria

@@ -141,6 +141,23 @@ STATIC_URL = 'static/'
 # https://docs.djangoproject.com/en/5.2/ref/settings/#default-auto-field
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
+
+REST_FRAMEWORK = {
+    'DEFAULT_PAGINATION_CLASS': 'rest_framework.pagination.PageNumberPagination',
+    'PAGE_SIZE': 50,
+    'DEFAULT_THROTTLE_CLASSES': [
+        'rest_framework.throttling.AnonRateThrottle',
+        'rest_framework.throttling.UserRateThrottle',
+    ],
+    'DEFAULT_THROTTLE_RATES': {
+        'anon': '30/min',
+        'user': '120/min',
+    },
+    # Without this, DRF keys throttling on the client-supplied X-Forwarded-For
+    # header. Set it to the number of trusted reverse proxies when deployed behind one.
+    'NUM_PROXIES': 0,
+}
+
 # sistema_facturacion_backend/settings.py
 
 CORS_ALLOWED_ORIGINS = [
