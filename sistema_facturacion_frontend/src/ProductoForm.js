@@ -17,7 +17,7 @@ function ProductoForm({ onProductoAdded, productoToEdit, onCancelEdit }) {
     const fetchCategorias = async () => {
       try {
         const response = await axios.get('http://127.0.0.1:8000/api/categorias/');
-        setCategorias(response.data);
+        setCategorias(response.data.results ?? response.data);
       } catch (err) {
         console.error("Error al cargar categorías:", err);
         setError('Error al cargar las categorías.');
@@ -138,6 +138,7 @@ function ProductoForm({ onProductoAdded, productoToEdit, onCancelEdit }) {
           <textarea
             id="descripcion"
             value={descripcion}
+            maxLength={2000}
             onChange={(e) => setDescripcion(e.target.value)}
           />
         </div>
